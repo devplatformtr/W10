@@ -31,3 +31,23 @@ Windows 10'un standart desteği 14 Ekim 2025'te sona ermiştir. Mümkünse deste
 ## Script
 
 `scripts/Prepare-Windows10.ps1` yalnızca temel RDP ayarlarını yapar. Tailscale/Chrome Remote Desktop hesabına giriş yapmaz ve kimlik bilgisi saklamaz.
+
+
+## W10 web portalı
+
+Depoda telefon ve bilgisayarda kullanılabilen bir web arayüzü bulunur: `index.html`.
+
+### Ücretsiz GitHub Pages yayını
+
+1. Depoda **Settings → Pages** bölümünü açın.
+2. **Build and deployment → Source** alanında **Deploy from a branch** seçin.
+3. Branch olarak **main**, klasör olarak **/(root)** seçin ve **Save** düğmesine basın.
+4. Yayın adresi: https://devplatformtr.github.io/W10/
+
+GitHub Pages yayını herkese açıktır. Depoya parola, kullanıcı adı, token veya başka bir gizli bilgi koymayın.
+
+### Windows masaüstüne canlı bağlantı
+
+GitHub Pages yalnızca web sayfasını barındırır; Windows sanal bilgisayarını çalıştırmaz. Gerçek Windows masaüstüne tarayıcıdan erişmek için ayrıca sürekli açık bir Windows makinesi/sanal makinesi ve HTTPS ile korunan bir uzak masaüstü ağ geçidi gerekir.
+
+Ağ geçidi hazır olduğunda yalnızca herkese açık HTTPS adresini `config.js` içindeki `remoteDesktopUrl` alanına yazın. Kimlik bilgilerini bu dosyaya koymayın. Ayrıntılar için `docs/WEB-PORTAL.md` dosyasına bakın.
