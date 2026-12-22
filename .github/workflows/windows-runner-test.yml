@@ -1,0 +1,41 @@
+name: W10 Temporary Windows Runner Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-windows-runner:
+    name: Inspect temporary Windows runner
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Show Windows environment information
+        shell: pwsh
+        run: |
+          Write-Host "=== GitHub hosted runner information ==="
+          Write-Host "Computer: $env:COMPUTERNAME"
+          Write-Host "Runner OS: $env:RUNNER_OS"
+          Write-Host "Runner Image: $env:ImageOS"
+          Write-Host "Runner Image Version: $env:ImageVersion"
+          Write-Host ""
+          Get-CimInstance Win32_OperatingSystem |
+            Select-Object Caption, Version, BuildNumber, OSArchitecture |
+            Format-List
+          Write-Host "=== CPU ==="
+          Get-CimInstance Win32_Processor |
+            Select-Object -First 1 Name, NumberOfCores, NumberOfLogicalProcessors |
+            Format-List
+          Write-Host "=== RAM (GB) ==="
+          $os = Get-CimInstance Win32_OperatingSystem
+          [math]::Round($os.TotalVisibleMemorySize / 1MB, 2)
+          Write-Host "=== Disk ==="
+          Get-PSDrive -Name C |
+            Select-Object Name,
+              @{Name="UsedGB";Expression={[math]::Round($_.Used / 1GB, 2)}},
+              @{Name="FreeGB";Expression={[math]::Round($_.Free / 1GB, 2)}} |
+            Format-Table -AutoSize
+          Write-Host ""
+          Write-Host "This runner is temporary. GitHub removes its VM after the job ends."
